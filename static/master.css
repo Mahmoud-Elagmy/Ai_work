@@ -626,6 +626,7 @@ header nav a:hover::before {
     justify-content: center;
     align-items: center;
     padding: 15px;
+    position: relative;
 }
 
 .search .options h6 {
@@ -635,6 +636,36 @@ header nav a:hover::before {
     color: var(--text-muted);
 }
 
+.search .algo {
+    transition: all 0.4s ease-in-out;
+}
+
+.search .options .algo ul li:first-of-type.active,
+.search .options .algo ul li:nth-of-type(2).active {
+    background-color: var(--accent) !important;
+    color: var(--text-primary);
+}
+
+.search .options .algo ul li:nth-of-type(3).active,
+.search .options .algo ul li:nth-of-type(4).active {
+    background-color: var(--accent-strong) !important;
+    color: var(--text-primary);
+}
+
+.search .options .algo ul li:nth-of-type(5).active {
+    background-color: var(--accent-deep) !important;
+    color: var(--text-primary);
+}
+
+.search .options .algo .colors p {
+    color: var(--text-muted);
+}
+
+@media(max-width: 767px) {
+    .search .options .algo .colors p {
+        font-size: 0.7rem;
+    }
+}
 
 .search .limit.hidden {
     opacity: 0;
@@ -706,6 +737,40 @@ header nav a:hover::before {
     color: var(--success);
 }
 
+.search .options .algo .colors {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    top: 80%;
+    left: 6%;
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.colors span {
+    display: inline-flex;
+    font-size: 0.5rem !important;
+    border: 1px solid !important;
+    border-radius: 50% !important;
+}
+
+.colors span:first-of-type {
+    color: var(--accent);
+    background-color: var(--accent);
+}
+
+.colors span:nth-of-type(2) {
+    color: var(--accent-strong);
+    background-color: var(--accent-strong);
+}
+
+.colors span:nth-of-type(3) {
+    color: var(--accent-deep);
+    background-color: var(--accent-deep);
+}
+
 
 .search ul {
     position: relative;
@@ -727,11 +792,7 @@ header nav a:hover::before {
     border-radius: var(--radius-sm);
 }
 
-.search ul li.active {
-    color: var(--text-primary);
-    transition: all 0.4s ease;
-    background-color: var(--accent-glow);
-}
+
 
 @media (max-width: 767px) {
     .search .options {

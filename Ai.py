@@ -1,4 +1,5 @@
 import heapq
+import math
 import time
 from collections import deque
 
@@ -44,6 +45,37 @@ def heuristic(s, goal):
             goal_row, goal_col = goal.index(s[i]) // 3, goal.index(s[i]) % 3
             total += abs(curr_row - goal_row) + abs(curr_col - goal_col)
     return total
+
+
+def IDA_star(curr,goal):
+    threshold=heuristic(curr,goal)
+    expanded=0
+    def DFS(curr,vis,path,dirs,g):
+        nonlocal expanded # to access it in the scope of DFS by the one in the outer scope
+        f=g+heuristic(curr,goal)
+        if f>threshold:
+            return f
+        if curr==goal:
+            return path,dirs
+        expanded+=1
+        vis.add(tuple(curr))
+        next_threshold=math.inf # to minimize it 
+        for state,dir in states(curr):
+            if tuple(state) not in vis:
+                f=DFS(state,vis,path+[state],dirs+[dir],g+1)
+                if type(f) == tuple: # if return the answer not just f as it can be the number only
+                    return f
+                next_threshold=min(next_threshold,f)
+        vis.remove(tuple(curr))
+        return next_threshold # threshold for the next iteration 
+    while True:
+        f=DFS(curr,set(),[curr],[],0)
+        if type(f) == tuple:
+            return f[0],f[1],expanded
+        if f==math.inf:
+            return None
+        threshold=f # update the threshold for the next iteration 
+
 
 
 def A_star(curr, goal):
@@ -144,11 +176,16 @@ def solve():
     res_bfs = bfs(puzzle, goal)
     execution_time4 = round((time.perf_counter() - t4) * 1000, 3)
 
+    t5=time.perf_counter()
+    res_ida=IDA_star(puzzle,goal)
+    execution_time5=round((time.perf_counter()-t5)*1000,3)
+
     ans = {
         "BFS": res_bfs,
         "Greedy": res_greedy,
         "A*": res_astar,
         "DLS": res_dls,
+        "IDA*":res_ida
     }
 
     expanded = {
@@ -156,6 +193,7 @@ def solve():
         "Greedy": res_greedy[2] if res_greedy else "-",
         "A*": res_astar[2] if res_astar else "-",
         "DLS": res_dls[2] if res_dls else "-",
+        "IDA*":res_ida[2] if res_ida else "-",
     }
 
     if ans[choice] is not None:
@@ -185,12 +223,14 @@ def solve():
                     "Greedy": len(res_greedy[0])  if res_greedy else "-",
                     "A*": len(res_astar[0])  if res_astar else "-",
                     "DLS": len(res_dls[0])  if res_dls else "-",
+                    "IDA*":len(res_ida[0]) if res_ida else "-",
                 },
                 "execution_time": {
                     "BFS": execution_time4,
                     "Greedy": execution_time2,
                     "A*": execution_time1,
                     "DLS": execution_time3,
+                    "IDA*":execution_time5,
                 },
             }
         )

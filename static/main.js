@@ -207,7 +207,7 @@ async function sendData(choice, depthLimit) {
 let ans = document.querySelector(".ans");
 let loading = document.querySelector(".ans .loading");
 let container = document.querySelector(".ans .container");
-let solvable = document.querySelector(".options span");
+let solvable = document.querySelector(".options > span.notsolved");
 
 let left = document.querySelector(".ans .left");
 let steps = document.querySelector(".ans .left .data span:first-child");
