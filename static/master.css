@@ -859,6 +859,7 @@ header nav a:hover::before {
     width: 100%;
 }
 
+
 .ans .container .left .data span {
     font-size: 1.1rem;
     color: var(--text-primary);
@@ -871,6 +872,20 @@ header nav a:hover::before {
     border: 2px solid var(--surface-border);
     padding: 5px 10px;
     border-radius: var(--radius-pill);
+}
+
+@media (max-width: 767px) {
+    .ans .container .left .data span {
+        font-size: 0.9rem;
+    }
+
+    .ans .container .left .data span:last-child {
+        padding: 2px 5px;
+    }
+
+    .search .container>i {
+        transform: rotate(90deg)
+    }
 }
 
 
@@ -939,7 +954,7 @@ header nav a:hover::before {
 
     .ans .container .right {
         font-size: 0.9rem;
-        width: 120%;
+        width: 150%;
     }
 }
 
