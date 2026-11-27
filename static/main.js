@@ -330,7 +330,7 @@ solve.addEventListener("click", async (e) => {
         let algoname = rows[i].children[0].innerText;
         rows[i].children[1].innerHTML = allSteps[algoname];
         rows[i].children[2].innerHTML = Number.isNaN(nodes[algoname]) ? "-" : nodes[algoname];
-        rows[i].children[3].innerText = allTimes[algoname] + "ms";
+        rows[i].children[3].innerHTML = Number.isNaN(nodes[algoname]) ? "-" : nodes[algoname];
     }
 
     let validalgo = Object.keys(allSteps).filter((key) => allSteps[key] !== "-");
