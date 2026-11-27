@@ -897,7 +897,7 @@ header nav a:hover::before {
 
 .ans .container .right .compare .row {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
     align-items: center;
     width: 100%;
     gap: 20px;
@@ -907,14 +907,24 @@ header nav a:hover::before {
 
 .ans .container .right .compare .row>*:first-child {
     text-align: left;
+    position: relative;
 }
+
 
 .ans .container .right .compare .row>*:nth-child(2) {
     text-align: center;
 }
 
-.ans .container .right .compare .row>*:last-child {
-    text-align: right;
+.ans .container .right .compare .row>*:nth-child(3) {
+    text-align: center;
+}
+
+.ans .container .right .compare .row>*:last-child.yes {
+    color: var(--success);
+}
+
+.ans .container .right .compare .row>*:last-child.no {
+    color: var(--danger);
 }
 
 @media (max-width: 767px) {

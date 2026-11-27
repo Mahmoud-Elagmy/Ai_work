@@ -162,6 +162,7 @@ lis.forEach((li) => {
 })
 
 
+
 let allSteps;
 let allTimes;
 let directions;
@@ -260,7 +261,7 @@ solve.addEventListener("click", async (e) => {
     right.style.display = "flex";
     work.style.display = "flex";
 
-    steps.innerHTML = `Step 1 of ${arr.length}`;
+    steps.innerHTML = `Move 1 of ${arr.length}`;
     moves.innerHTML = directions.length > 0 ? `Move: ${directions[0]}` : "Goal State";
     type.innerHTML = `${choice}`;
     workContent.innerHTML = "";
@@ -296,7 +297,7 @@ solve.addEventListener("click", async (e) => {
             if (idx > 0) {
                 div.style.display = "none";
                 div.previousElementSibling.style.display = "flex";
-                steps.innerHTML = `Step ${idx} of ${arr.length}`;
+                steps.innerHTML = `Move ${idx} of ${arr.length}`;
                 moves.innerHTML = `Move: ${directions[idx - 1]}`;
             }
         });
@@ -305,7 +306,7 @@ solve.addEventListener("click", async (e) => {
             if (idx < arr.length - 1) {
                 div.style.display = "none";
                 div.nextElementSibling.style.display = "flex";
-                steps.innerHTML = `Step ${idx + 2} of ${arr.length}`;
+                steps.innerHTML = `Move ${idx + 2} of ${arr.length}`;
                 moves.innerHTML = idx + 1 < directions.length ? `Move: ${directions[idx + 1]}` : "Goal State";
             }
         });
@@ -329,8 +330,8 @@ solve.addEventListener("click", async (e) => {
     for (let i = 1; i < rows.length; i++) {
         let algoname = rows[i].children[0].innerText;
         rows[i].children[1].innerHTML = allSteps[algoname];
+        rows[i].children[3].innerHTML = Number.isNaN(allTimes[algoname]) ? "-" : `${allTimes[algoname]} ms`;
         rows[i].children[2].innerHTML = Number.isNaN(nodes[algoname]) ? "-" : nodes[algoname];
-        rows[i].children[3].innerHTML = Number.isNaN(nodes[algoname]) ? "-" : nodes[algoname];
     }
 
     let validalgo = Object.keys(allSteps).filter((key) => allSteps[key] !== "-");
