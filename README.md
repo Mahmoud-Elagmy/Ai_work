@@ -149,12 +149,3 @@ For production, do not run with `debug=True`.
 - The depth limit input is capped at 25.
 - Tiles are numbers from 0 to 99, but a standard 8-puzzle uses 0 to 8.
 
-## Possible improvements
-
-- Animated search tree for each algorithm ("How it works" section)
-- Random and preset boards
-- Server-side time limits for long searches
-
-## Author
-
-[Your name], [Course name / University]
