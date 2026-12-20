@@ -117,39 +117,45 @@
                     <div class="compare">
                         <div class="row">
                             <span>Algorithm</span>
-                            <span>Steps</span>
+                            <span>Moves</span>
                             <span>Nodes Expanded</span>
                             <span>Time</span>
+                            <span>Optimal</span>
                         </div>
                         <div class="row">
                             <span class="alg">BFS</span>
                             <span class="steps">0</span>
                             <span class="nodes">0</span>
                             <span class="time">0</span>
+                            <span class="optimal" style="color: var(--success);">✓ Yes</span>
                         </div>
                         <div class="row">
                             <span class="alg">DLS</span>
                             <span class="steps">0</span>
                             <span class="nodes">0</span>
                             <span class="time">0</span>
+                            <span class="optimal" style="color: var(--danger);">✗ No</span>
                         </div>
                         <div class="row">
                             <span class="alg">A*</span>
                             <span class="steps">0</span>
                             <span class="nodes">0</span>
                             <span class="time">0</span>
+                            <span class="optimal" style="color: var(--success);">✓ Yes</span>
                         </div>
                         <div class="row">
                             <span class="alg">Greedy</span>
                             <span class="steps">0</span>
                             <span class="nodes">0</span>
                             <span class="time">0</span>
+                            <span class="optimal" style="color: var(--danger);">✗ No</span>
                         </div>
                         <div class="row">
                             <span class="alg">IDA*</span>
                             <span class="steps">0</span>
                             <span class="nodes">0</span>
                             <span class="time">0</span>
+                            <span class="optimal" style="color: var(--success);">✓ Yes</span>
                         </div>
                     </div>
                 </div>
@@ -170,6 +176,8 @@
             <div class="content"></div>
         </div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script src="{{ url_for('static', filename='main.js') }}"></script>
 </body>
 

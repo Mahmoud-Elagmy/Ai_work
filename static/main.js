@@ -1,7 +1,57 @@
+gsap.registerPlugin(ScrollTrigger);
+
 let startBtn = document.querySelector(".start");
 startBtn.addEventListener("click", () => {
     window.scrollTo(0, 500);
 });
+
+gsap.from(".landing .content > *", {
+    y: 30,
+    opacity: 0,
+    duration: 0.7,
+    stagger: 0.15,
+    ease: "power2.out"
+});
+
+
+gsap.fromTo(
+    startBtn,
+    {
+        x: -40,
+        backgroundColor: "rgba(0, 0, 0, 0)",
+        autoAlpha: 0,
+    },
+    {
+        x: 0,
+        backgroundColor: "#1e3a8a",
+        autoAlpha: 1,
+        duration: 0.8,
+        ease: "power2.out",
+    }
+);
+
+gsap.fromTo(
+    ".start i",
+    {
+        y: -3
+    },
+    {
+        y: 4,
+        duration: 0.6,
+        ease: "power1.inOut",
+        repeat: -1,
+        yoyo: true
+    }
+);
+
+gsap.from(".landing img", {
+    x: 40,
+    opacity: 0,
+    duration: 0.8,
+    ease: "power2.out"
+});
+
+
 let intialTiles = document.querySelectorAll(".left .tile-input");
 let goalTiles = document.querySelectorAll(".right .tile-input");
 
@@ -260,6 +310,25 @@ solve.addEventListener("click", async (e) => {
     right.style.display = "flex";
     work.style.display = "flex";
 
+    gsap.from(".ans .left, .ans .right", {
+        y: 30,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.15,
+        ease: "power2.out",
+        clearProps: "transform"
+    });
+
+    gsap.from(".ans .right .compare .row", {
+        x: -30,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.20,
+        ease: "power2.out",
+        delay: 0.2
+    });
+
+
     steps.innerHTML = `Step 1 of ${arr.length}`;
     moves.innerHTML = directions.length > 0 ? `Move: ${directions[0]}` : "Goal State";
     type.innerHTML = `${choice}`;
@@ -299,6 +368,18 @@ solve.addEventListener("click", async (e) => {
                 steps.innerHTML = `Step ${idx} of ${arr.length}`;
                 moves.innerHTML = `Move: ${directions[idx - 1]}`;
             }
+            gsap.from(".ans .left .step-item .grid", {
+                x: 30,
+                opacity: 0,
+                duration: 0.6,
+            })
+            gsap.from(div.previousElementSibling.querySelectorAll(".tile-input"), {
+                scale: 0.7,
+                opacity: 0,
+                duration: 0.3,
+                stagger: 0.03,
+                ease: "back.out(1.7)"
+            });
         });
 
         next.addEventListener("click", () => {
@@ -307,7 +388,19 @@ solve.addEventListener("click", async (e) => {
                 div.nextElementSibling.style.display = "flex";
                 steps.innerHTML = `Step ${idx + 2} of ${arr.length}`;
                 moves.innerHTML = idx + 1 < directions.length ? `Move: ${directions[idx + 1]}` : "Goal State";
-            }
+            };
+            gsap.from(".ans .left .step-item .grid", {
+                x: -30,
+                opacity: 0,
+                duration: 0.6,
+            });
+            gsap.from(div.nextElementSibling.querySelectorAll(".tile-input"), {
+                scale: 0.7,
+                opacity: 0,
+                duration: 0.3,
+                stagger: 0.03,
+                ease: "back.out(1.7)"
+            });
         });
 
         let tiles = div.querySelectorAll(".tile-input");
@@ -404,7 +497,21 @@ solve.addEventListener("click", async (e) => {
         }
         workContent.appendChild(div);
     }
+    ScrollTrigger.refresh();
+    Array.from(workContent.children).forEach((level) => {
+        gsap.from(level, {
+            x: 40,
+            opacity: 0,
+            duration: 0.6,
+            scrollTrigger: {
+                trigger: level,
+                start: "top 85%",
+                toggleActions: "restart none none reset"
+            }
+        });
+    });
 
     solve.disabled = false;
     solve.innerText = "Solve";
 });
+

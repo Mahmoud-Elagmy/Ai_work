@@ -56,7 +56,7 @@ input[type="number"]::-webkit-inner-spin-button {
     /* descriptions, hints */
 
     /* Brand / accent (blue) */
-    --accent: #3b82f6;
+    --accent: rgb(59, 130, 246);
     /* borders, progress fill, active underline */
     --accent-border: rgba(59, 130, 246, 0.40);
     --accent-strong: #2563eb;
@@ -359,9 +359,13 @@ header nav a:hover::before {
     border: 1px solid var(--surface-border-strong);
 }
 
+.landing .container .content button {
+    transition: none;
+    background-color: var(--accent-deep);
+}
+
 .clear:not(:disabled)::before,
-.solve::before,
-.landing .container .content button::before {
+.solve::before {
     content: "";
     position: absolute;
     top: 0;
@@ -385,8 +389,7 @@ header nav a:hover::before {
 
 .clear:hover::before,
 .clear.active::before,
-.solve:not(:disabled):hover::before,
-.landing .container .content button:hover::before {
+.solve:not(:disabled):hover::before {
     width: 100%;
 }
 
@@ -897,7 +900,7 @@ header nav a:hover::before {
 
 .ans .container .right .compare .row {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
     align-items: center;
     width: 100%;
     gap: 20px;
@@ -909,7 +912,9 @@ header nav a:hover::before {
     text-align: left;
 }
 
-.ans .container .right .compare .row>*:nth-child(2) {
+.ans .container .right .compare .row>*:nth-child(2),
+.ans .container .right .compare .row>*:nth-child(3),
+.ans .container .right .compare .row>*:nth-child(4) {
     text-align: center;
 }
 
